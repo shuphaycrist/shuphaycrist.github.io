@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b站字幕韩语生成中文_韩语视频自动翻译字幕工具_韩语字幕识别软件</title>
+<meta name="description" content="专注B站韩语字幕生成中文的实用指南与工具介绍，覆盖韩语字幕识别、时间轴对齐、术语校对与导出流程，帮你高效完成中文字幕制作。">
+<meta name="keywords" content="b站字幕韩语生成中文,韩语字幕翻译,韩语视频中文字幕,字幕识别,时间轴对齐">
+<meta name="author" content="韩语字幕工坊">
+<meta name="theme-color" content="#1f4e79">
+<link rel="canonical" href="https://www.hanyuzimu-ai.cn/">
+<meta property="og:title" content="b站字幕韩语生成中文_韩语视频自动翻译字幕工具_韩语字幕识别软件">
+<meta property="og:description" content="从韩语语音识别到中文字幕成片，完整介绍B站韩语字幕生成中文的工作流、工具与校对经验。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "韩语字幕工坊",
+  "alternateName": "B站韩语字幕生成中文实用站",
+  "url": "https://www.hanyuzimu-ai.cn/",
+  "description": "专注B站韩语字幕生成中文的实用指南与工具介绍，覆盖韩语字幕识别、时间轴对齐、术语校对与导出流程。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "韩语字幕工坊",
+    "url": "https://www.hanyuzimu-ai.cn/"
+  },
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "B站韩语字幕生成中文能做到多准确？",
+      "acceptedAnswer": {"@type": "Answer", "text": "普通对话场景识别准确率通常可达九成以上，专业术语、方言与多人抢话场景需要人工校对补足。"}
+    },
+    {
+      "@type": "Question",
+      "name": "生成的韩语字幕可以直接上传B站吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "建议先导出为SRT或ASS文件，检查时间轴与专有名词后再上传，平台对字幕编码与行长度有固定要求。"}
+    },
+    {
+      "@type": "Question",
+      "name": "韩语敬语和口语表达怎么处理更自然？",
+      "acceptedAnswer": {"@type": "Answer", "text": "先按人物关系建立称呼对照表，再统一语气词处理规则，最后通读一遍调整语序，避免逐词直译。"}
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fbf;
+  --brand-3:#6fb6e8;
+  --accent:#e8734a;
+  --ink:#16212b;
+  --muted:#5b6b7a;
+  --line:#dde6ee;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(22,45,70,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+::selection{background:#bfe0f5;color:#0d2a3f}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.08rem;color:var(--brand);letter-spacing:.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none;
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .9rem;font-size:.92rem;cursor:pointer;
+}
+nav.mainnav{margin-left:auto}
+nav.mainnav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.mainnav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink);
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+nav.mainnav a:hover,nav.mainnav a:focus-visible{background:#e7f1f9;color:var(--brand);text-decoration:none}
+nav.mainnav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:linear-gradient(150deg,#123css 0%,#1f4e79 0%,#2a6aa0 55%,#3d8fc4 100%);
+  color:#fff;padding:clamp(2.4rem,6vw,4.4rem) 0 clamp(2.2rem,5vw,3.6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:46vw;height:46vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.01em}
+.hero p.lead{font-size:clamp(.98rem,1.2vw,1.12rem);color:#e2f0fb;margin:0 0 1.5rem;max-width:34em}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:.28rem .9rem;font-size:.82rem;letter-spacing:.04em;
+}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:0;cursor:pointer;
+  border-radius:11px;padding:.72rem 1.35rem;font-size:.96rem;font-weight:600;
+  background:var(--accent);color:#fff;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(232,115,74,.35);text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.22);box-shadow:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff;font-weight:700}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#e8f3fc;font-size:.94rem}
+.hero-card li{margin-bottom:.45rem}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:1.6rem}
+.sec-head .eyebrow{color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.95rem);margin:.3rem 0 .5rem;line-height:1.34}
+.sec-head p{color:var(--muted);margin:0;max-width:52em}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.step .num{font-size:.8rem;font-weight:800;color:#fff;background:var(--brand-2);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;margin-bottom:.7rem}
+.step h3{font-size:1.05rem;margin:0 0 .5rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* Feature grid */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature figure{margin:0;background:#e9f3fa}
+.feature figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feature .body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.feature h3{margin:0 0 .5rem;font-size:1.08rem}
+.feature p{margin:0 0 .9rem;color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.tag{font-size:.76rem;padding:.2rem .6rem;border-radius:999px;background:#eaf3fa;color:var(--brand);border:1px solid #d3e6f4}
+.tag.hot{background:#fdeee7;border-color:#f7cdb9;color:#b2472a}
+.card-actions{display:flex;gap:.5rem;align-items:center;font-size:.86rem;flex-wrap:wrap}
+.act{
+  background:#f2f7fb;border:1px solid var(--line);border-radius:9px;padding:.35rem .7rem;
+  cursor:pointer;color:var(--muted);font-family:inherit;font-size:.84rem;transition:all .2s;
+}
+.act:hover{border-color:var(--brand-3);color:var(--brand);background:#e6f2fb}
+.act.liked{background:#fde8dc;border-color:#f3bd9f;color:#b2472a}
+.act.saved{background:#e3f0fb;border-color:#a9cdea;color:var(--brand)}
+
+/* Filter bar */
+.filterbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.filterbar input[type="search"]{
+  flex:1 1 260px;min-width:0;padding:.62rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.filterbar input[type="search"]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(111,182,232,.35)}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.36rem .9rem;
+  cursor:pointer;font-size:.86rem;color:var(--muted);font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{color:var(--muted);padding:1rem 0}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand);line-height:1.2}
+.stat span{color:var(--muted);font-size:.88rem}
+
+/* Article / two column */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:start}
+.prose p{margin:0 0 1rem;color:#33424f}
+.prose h3{font-size:1.1rem;margin:1.4rem 0 .5rem}
+.quote{
+  border-left:4px solid var(--accent);background:#fff7f2;padding:.9rem 1.1rem;border-radius:0 10px 10px 0;
+  color:#7a4429;font-size:.95rem;margin:0 0 1rem;
+}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem}
+.side-card h3{margin:0 0 .6rem;font-size:1rem}
+.side-card ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.side-card li{margin-bottom:.4rem}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:1rem 1.15rem;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand-2);font-weight:700;transition:transform .2s}
+.faq details[open] summary::after{content:"－"}
+.faq details[open] summary{background:#f1f8fd;color:var(--brand)}
+.faq .ans{padding:0 1.15rem 1.1rem;color:var(--muted);font-size:.93rem}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding-left:2rem;margin-bottom:1.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:3px;top:.5rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline b{display:block;color:var(--brand);font-size:.95rem}
+.timeline span{color:var(--muted);font-size:.92rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#1b466b,#2f7fbf);color:#fff;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,2.6rem);display:flex;gap:1.4rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.cta-band h2{margin:0 0 .5rem;font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.cta-band p{margin:0;color:#dcebf7;font-size:.95rem;max-width:38em}
+
+/* Footer */
+footer.site{background:#122c42;color:#b8cadb;padding:clamp(2rem,4vw,2.8rem) 0 1.4rem;margin-top:0}
+footer.site a{color:#dbe9f5}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.6rem}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+footer.site li{margin-bottom:.4rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#122c42;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  transition:opacity .25s,transform .25s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{
+  position:fixed;inset:0;background:rgba(12,28,42,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-back.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.4rem 1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.28);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin:0 0 .6rem;font-size:1.12rem;color:var(--brand)}
+.modal p{color:var(--muted);font-size:.94rem;margin:0 0 .9rem}
+.modal label{display:block;font-size:.88rem;color:#33424f;margin:.7rem 0 .3rem;font-weight:600}
+.modal input,.modal textarea,.modal select{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:.94rem;color:var(--ink);
+}
+.modal .modal-foot{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem;flex-wrap:wrap}
+.btn.small{padding:.55rem 1rem;font-size:.9rem}
+.btn.neutral{background:#eef4f9;color:var(--brand);border:1px solid var(--line)}
+.btn.neutral:hover{box-shadow:none;background:#e2edf6}
+.totop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:60;box-shadow:0 8px 20px rgba(31,78,121,.35);
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.mainnav{
+    flex-basis:100%;margin-left:0;display:none;
+  }
+  nav.mainnav.open{display:block}
+  nav.mainnav ul{flex-direction:column;gap:.2rem;padding:.5rem 0}
+  nav.mainnav a{padding:.65rem .8rem;border-radius:8px;background:#f5f9fc}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <div class="logo"><span class="logo-mark" aria-hidden="true">Hz</span>韩语字幕工坊</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#workflow" class="active">工作流</a></li>
+        <li><a href="#scenes">场景方案</a></li>
+        <li><a href="#guide">实操指南</a></li>
+        <li><a href="#data">质检数据</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">韩语内容本地化 · 2026 年度实用方案</span>
+        <h1>B站字幕韩语生成中文：从语音识别到成片字幕的完整链路</h1>
+        <p class="lead">面对韩语综艺、韩剧片段、K-POP 舞台与韩国博主日常，一条清晰的字幕链路决定了观众能不能留下来。我们把「B站字幕韩语生成中文」拆成识别、翻译、对齐、校对、导出五步，给你可直接复用的操作节奏与判断标准。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#workflow">查看完整工作流</a>
+          <button class="btn ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="要点速览">
+        <h2>做韩语字幕时最容易踩的三个坑</h2>
+        <ul>
+          <li>只做语音识别不做断句，生成的中文字幕一屏塞满，观众根本来不及读。</li>
+          <li>人名、组合名、专有梗没有统一术语表，同一个人前后出现三种译法。</li>
+          <li>时间轴整体偏移零点几秒，画面已经切走字幕还在说话，观感直接崩掉。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Workflow</span>
+        <h2>五步完成韩语字幕生成中文</h2>
+        <p>这套流程适用于大多数韩语口播内容。每一步都留有明确的检查点，避免把错误带到成片阶段。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>音频预处理</h3>
+          <p>人声轨道单独导出，采样率保持 44.1kHz 或 48kHz，先把背景音乐与掌声压低 6dB 左右，能显著减少识别错词。</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>韩语语音识别</h3>
+          <p>先输出韩语原文时间轴，不要急着翻。韩语连读音变多，先确认原文正确，中文字幕才有可靠的底稿。</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>语义翻译与断句</h3>
+          <p>按语意单元切分，单行控制在 18～22 个汉字，避免一句字幕横跨两次镜头切换。</p>
+        </article>
+        <article class="step">
+          <div class="num">4</div>
+          <h3>时间轴对齐</h3>
+          <p>逐句核对入点与出点，抢话、笑声、字幕板需要单独处理，必要时把字幕停留时间延长到两秒以上。</p>
+        </article>
+        <article class="step">
+          <div class="num">5</div>
+          <h3>术语校与导出</h3>
+          <p>统一称呼、统一样式，导出 SRT 或 ASS，检查编码为 UTF-8，再上传平台。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2>不同韩语素材的字幕策略</h2>
+        <p>用筛选或搜索快速定位适合你手上素材的类型。下方卡片可点赞与收藏，方便记录先看哪一条。</p>
+      </div>
+      <div class="filterbar">
+        <input type="search" id="sceneSearch" placeholder="搜索场景，如 综艺 / 口播 / 舞台" aria-label="搜索场景方案">
+        <button class="chip on" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="variety" type="button">综艺访谈</button>
+        <button class="chip" data-filter="talk" type="button">知识口播</button>
+        <button class="chip" data-filter="stage" type="button">音乐舞台</button>
+        <button class="chip" data-filter="drama" type="button">剧情片段</button>
+      </div>
+      <div class="feature-grid" id="sceneGrid">
+        <article class="feature" data-cat="variety" data-title="韩语综艺访谈 多人抢话 笑声 字幕板">
+          <figure><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=70" alt="韩语综艺节目录制现场的光影与舞台屏幕" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>综艺访谈：抢话与笑声的处理</h3>
+            <div class="tags"><span class="tag hot">高频</span><span class="tag">多人对话</span></div>
+            <p>综艺节目里三人同时开口是常态，语音识别容易出现半个词。建议先导出带说话人标记的识别结果，再按说话人分色，最后合并成一条中文字幕。笑声与语气词单独成行，不要塞进正文。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="feature" data-cat="talk" data-title="韩语知识口播 术语 语速快 逻辑清晰">
+          <figure><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="办公桌上打开笔记本电脑整理韩语字幕稿的场景" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>知识口播：术语表先行</h3>
+            <div class="tags"><span class="tag">术语密集</span><span class="tag">语速快</span></div>
+            <p>韩国知识博主语速普遍偏快，连读与缩略严重。开工前先列一份二十条左右的术语对照表，把产品名、行业词、口头禅固定下来，翻译阶段就能省掉一半返工。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="feature" data-cat="stage" data-title="K-POP 舞台 歌词 应援 字幕条">
+          <figure><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=70" alt="演唱会舞台灯光下的韩语音乐表演画面" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>音乐舞台：歌词字幕与应援</h3>
+            <div class="tags"><span class="tag">歌词</span><span class="tag">节奏对齐</span></div>
+            <p>歌词字幕对时间轴精度要求最高，通常以乐句而非句子为单位。建议先按鼓点打标记，再填入韩语歌词与中文译文，字幕出现在屏幕下方安全区，避免遮挡舞台主体。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="feature" data-cat="drama" data-title="韩剧片段 剧情 语气 敬语">
+          <figure><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="影院银幕前的观众正在观看韩剧剧情片段" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>剧情片段：语气与敬语转换</h3>
+            <div class="tags"><span class="tag">敬语</span><span class="tag">人物关系</span></div>
+            <p>韩语敬语体系复杂，同一句话对上司和对朋友的中文表达差别很大。先把人物关系图画清楚，标注称呼与语气档位，再统一「您／你」的使用规则，译文自然度会明显提升。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="feature" data-cat="talk" data-title="韩国旅行 探店 口语 日常">
+          <figure><img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=800&q=70" alt="韩国街头咖啡馆门口的画面，用于韩语探店字幕示例" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>探店日常：口语短句与画面信息</h3>
+            <div class="tags"><span class="tag">日常口语</span><span class="tag">信息密集</span></div>
+            <p>探店类视频常出现菜单、价签和店名口播，字幕既要译口播也要译画面文字。建议用两条独立轨道：一条对白字幕，一条极简画面注释，二者样式区分开，观众一眼就能分辨。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="feature" data-cat="variety" data-title="韩国综艺游戏 计分 字幕特效">
+          <figure><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=70" alt="游戏直播间画面，用于韩语综艺游戏环节字幕示例" loading="lazy" width="800" height="450"></figure>
+          <div class="body">
+            <h3>游戏环节：计分板与字幕特效</h3>
+            <div class="tags"><span class="tag">特效</span><span class="tag">数字信息</span></div>
+            <p>综艺游戏环节信息量大，分数、排名、惩罚条件都要上屏。数字类信息放在画面上方固定区域，与底部对白字幕分离，避免观众在两处信息之间来回跳跃造成阅读负担。</p>
+            <div class="card-actions">
+              <button class="act like" type="button">👍 赞 <span>0</span></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="sceneEmpty" hidden>没有匹配的场景方案，换个关键词试试，例如「综艺」「歌词」「敬语」。</p>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Quality</span>
+        <h2>字幕成品的质检要点</h2>
+        <p>一条合格的中文字幕，要从准确性、可读性、一致性三方面同时通过检查。下面这些数字来自长期整理韩语素材的实操经验，可作为自检的量化参考。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>≤ 22</b><span>单行汉字上限</span></div>
+        <div class="stat"><b>2 秒</b><span>单句最短停留</span></div>
+        <div class="stat"><b>±0.2s</b><span>时间轴允许偏移</span></div>
+        <div class="stat"><b>100%</b><span>专有名词入表率</span></div>
+        <div class="stat"><b>3 遍</b><span>成片通读次数</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>把韩语字幕做顺手的经验</h2>
+        <p>工具决定效率，习惯决定质量。以下内容按实际操作顺序展开，可直接对照自己当前的做法。</p>
+      </div>
+      <div class="two-col">
+        <div class="prose">
+          <h3>识别之前先处理音频</h3>
+          <p>很多朋友把整个视频文件直接丢进识别工具，结果背景音乐、掌声、音效混在一起，识别结果错得离谱。正确做法是把人声轨单独导出，遇到唱段与说唱交替的内容，最好按段落切分后再识别，这样时间轴也更干净。</p>
+          <p>如果原视频本身音质不佳，可以先做一次轻度降噪与响度均衡。注意降噪强度不要拉满，过度处理会削掉韩语的辅音尾音，反而造成更多误识别。</p>
+          <h3>翻译阶段做减法</h3>
+          <p>韩语里大量语气词和重复表达在中文里并不需要逐字对应。字幕阅读时间有限，把「그러니까」翻成「所以说」就够了，不必补足所有语气。同理，敬语层级在中文里可以通过称呼、动词选择来体现，硬加「您」反而生硬。</p>
+          <div class="quote">判断一句字幕是否合格，标准很简单：观众在正常语速下，能不能一遍读完并理解。读不完，就是需要再删。</div>
+          <h3>术语表是最省时间的投资</h3>
+          <p>综艺常驻嘉宾的名字、K-POP 组合与成员的统一译名、专业产品的固定叫法，都要在动工前定下来。术语表做好之后，翻译阶段的犹豫会少很多，后期校对也不需要逐句翻回去改。</p>
+          <h3>对齐环节别怕返工</h3>
+          <p>时间轴对齐看似枯燥，但它直接决定观感。建议边播放边核对，重点盯两处：镜头切换的接缝，以及人物开始说话的前零点三秒。把这两处对齐，整片看起来就顺了。</p>
+          <h3>导出前的最后三道检查</h3>
+          <p>第一遍检查错别字与标点，第二遍检查术语一致性，第三遍把字幕关掉听原文，只看画面判断有没有漏译。三遍走完，成片质量基本稳定。</p>
+          <h3>上传平台的格式注意</h3>
+          <p>字幕文件建议使用 UTF-8 编码，SRT 与 ASS 各导出一份备用。行宽、字号按平台显示区域调整，字幕不要贴到屏幕最底缘，留出安全边距，观众在手机端观看时才不会被操作栏挡住。</p>
+          <h3>与团队协作的方式</h3>
+          <p>多人协作时，把任务切到「单人负责单段」，避免时间轴重叠。评论式标注比直接修改原文更安全，先在旁注里提出疑点，由对应段落负责人确认后再改，能减少互相覆盖的情况。</p>
+        </div>
+        <aside>
+          <div class="side-card">
+            <h3>近期经验更新</h3>
+            <ul class="timeline">
+              <li><b>2026年12月</b><span>补充了长视频分段处理的注意事项，识别准确率在分段后有明显提升。</span></li>
+              <li><b>2026年11月</b><span>整理了一套韩语综艺称呼对照规则，统一「哥」「姐」等称呼的使用场景。</span></li>
+              <li><b>2026年10月</b><span>测试了歌词字幕的自动打点方案，仍需人工微调两成左右的时间点。</span></li>
+              <li><b>2026年9月</b><span>建立了敬语档位标记法，用于剧中人物关系的快速标注。</span></li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>推荐的工作节奏</h3>
+            <ul>
+              <li>每工作四十五分钟，通读十分钟已完成的字幕。</li>
+              <li>每完成一个段落就导出一次，避免中途丢失。</li>
+              <li>校对时把屏幕亮度调低一档，更容易发现错字。</li>
+              <li>成片前完整看一遍，中间不暂停，模拟真实观看体验。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于韩语字幕生成中文的常见问题</h2>
+        <p>以下问答按实际提问频率排序，点击即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>自动识别生成的韩语字幕准确率能到多少？</summary>
+          <div class="ans">普通对话场景下，语音识别的韩语原文准确率通常可达九成以上；遇到方言、口音较重或多人抢话，需要人工补足。中文译文部分建议全部过一遍人工校对，因为字幕服务于理解，不是服务于逐字还原。</div>
+        </details>
+        <details>
+          <summary>生成的韩语字幕可以直接上传B站吗？</summary>
+          <div class="ans">建议先导出为 SRT 或 ASS 文件，检查时间轴与专有名词后再上传。平台对字幕编码、行长度与文件大小都有固定要求，提前检查可以避免上传失败或显示错位。</div>
+        </details>
+        <details>
+          <summary>韩语敬语和口语表达怎么处理得更自然？</summary>
+          <div class="ans">先建立人物关系与称呼对照表，再统一语气词的处理规则，最后通读调整语序。避免逐词直译，把韩语的语尾变化转换成中文里的称呼与动词选择，自然度会好很多。</div>
+        </details>
+        <details>
+          <summary>时间轴总是和画面不同步怎么办？</summary>
+          <div class="ans">检查音频与视频的起始偏移是否一致，再确认字幕编码的帧率设置。多数偏移来自帧率未对齐，常见的是 23.976 与 25 的差异，统一之后再逐段微调即可。</div>
+        </details>
+        <details>
+          <summary>长视频字幕怎么分段更高效？</summary>
+          <div class="ans">按节目环节或话题自然分段，每段十到十五分钟为宜。分段后分别识别与翻译，最后统一术语再合并，能明显减少上下文丢失带来的翻译不一致。</div>
+        </details>
+        <details>
+          <summary>歌词字幕和对话字幕能放在同一轨道吗？</summary>
+          <div class="ans">不建议。歌词通常有固定排版与颜色，对话字幕需要可变长。建议分轨处理，歌词放在下方偏上位置，对白放在安全区底部，两者在视觉上形成层次。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>把你的韩语字幕经验分享出来</h2>
+          <p>如果你在韩语字幕生成中文的过程中总结了自己的操作顺序、术语规则或校对技巧，欢迎投稿。我们会整理成可复用的流程文档，让更多人少走弯路。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn" id="openSubmit" type="button">投稿入口</button>
+          <button class="btn ghost" id="openReport" type="button">反馈建议</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>韩语字幕工坊</h3>
+        <p style="font-size:.9rem;margin:0 0 .8rem;color:#a9c0d4">围绕 b站字幕韩语生成中文 的实用内容站点，整理识别、翻译、对齐、校对与导出的完整方法，帮助创作者稳定产出高质量中文字幕。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#workflow">五步工作流</a></li>
+          <li><a href="#scenes">场景方案</a></li>
+          <li><a href="#guide">实操指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#scenes">韩语字幕翻译</a></li>
+          <li><a href="#data">字幕时间轴对齐</a></li>
+          <li><a href="#guide">韩语术语对照表</a></li>
+          <li><a href="#contact">字幕经验投稿</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 韩语字幕工坊 · 内容整理与更新于 2026-12-03</span>
+      <span>关键词：b站字幕韩语生成中文</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="回到顶部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">投稿入口</h3>
+    <div id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn neutral small" id="modalClose" type="button">关闭</button>
+      <button class="btn small" id="modalOk" type="button">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainnav=document.getElementById('mainnav');
+  navToggle.addEventListener('click',function(){
+    var open=mainnav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 收起':'☰ 菜单';
+  });
+  mainnav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainnav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(mainnav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s);});
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){fallbackCopy(url);});
+    }else{fallbackCopy(url);}
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+    catch(err){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* 场景搜索 + 标签筛选 */
+  var grid=document.getElementById('sceneGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.feature'));
+  var searchInput=document.getElementById('sceneSearch');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var emptyNote=document.getElementById('sceneEmpty');
+  var currentFilter='all';
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk=currentFilter==='all'||card.dataset.cat===currentFilter;
+      var title=card.dataset.title.toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var qOk=!q||title.indexOf(q)>-1||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      card.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    emptyNote.hidden=shown!==0;
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('on');});
+      chip.classList.add('on');
+      currentFilter=chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    if(btn.classList.contains('like')){
+      var span=btn.querySelector('span');
+      var n=parseInt(span.textContent,10)||0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent=n-1;
+        btn.textContent='👍 赞 ';
+        btn.appendChild(span);
+        span.textContent=n-1;
+      }else{
+        btn.classList.add('liked');
+        span.textContent=n+1;
+      }
+    }else if(btn.classList.contains('save')){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏，方便之后回看':'已取消收藏');
+    }
+  });
+
+  /* 返回顶部 */
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    totop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  totop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 弹窗 */
+  var modalBack=document.getElementById('modalBack');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  var modalOk=document.getElementById('modalOk');
+  var lastFocus=null;
+  function openModal(title,html,okText){
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    modalOk.textContent=okText||'提交';
+    lastFocus=document.activeElement;
+    modalBack.classList.add('show');
+    var first=modalBody.querySelector('input,textarea,select');
+    if(first)first.focus();
+  }
+  function closeModal(){
+    modalBack.classList.remove('show');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modalBack.addEventListener('click',function(e){if(e.target===modalBack)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modalBack.classList.contains('show'))closeModal();});
+
+  document.getElementById('openSubmit').addEventListener('click',function(){
+    openModal('投稿入口',
+      '<p>填写你整理的韩语字幕经验，我们会按主题归档。</p>'+
+      '<label for="subTopic">经验主题</label>'+
+      '<select id="subTopic"><option>韩语识别的音频处理方法</option><option>术语表建设与维护</option><option>时间轴对齐技巧</option><option>敬语与语气转换规则</option><option>其他</option></select>'+
+      '<label for="subText">内容摘要</label>'+
+      '<textarea id="subText" rows="4" placeholder="简单描述你的做法与效果，例如：分段识别后错误率下降的情况"></textarea>',
+      '提交投稿');
+  });
+  document.getElementById('openReport').addEventListener('click',function(){
+    openModal('反馈建议',
+      '<p>发现内容有误或想补充新的场景，欢迎直接告诉我们。</p>'+
+      '<label for="repType">问题类型</label>'+
+      '<select id="repType"><option>内容表述有误</option><option>建议补充新场景</option><option>流程环节缺失</option><option>其他建议</option></select>'+
+      '<label for="repText">补充说明</label>'+
+      '<textarea id="repText" rows="4" placeholder="请描述具体位置与建议"></textarea>',
+      '发送反馈');
+  });
+  modalOk.addEventListener('click',function(){
+    var input=modalBody.querySelector('textarea');
+    if(input && !input.value.trim()){
+      showToast('请先填写内容摘要再提交');
+      input.focus();
+      return;
+    }
+    closeModal();
+    showToast('已收到你的内容，感谢反馈');
+  });
+
+  /* FAQ 只展开一个 */
+  var faqs=Array.prototype.slice.call(document.querySelectorAll('.faq details'));
+  faqs.forEach(function(d){
+    d.addEventListener('toggle',function(){
+      if(d.open){faqs.forEach(function(o){if(o!==d)o.open=false;});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
